@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-to-One Chat Application</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginTab" class="tab-content active">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" required placeholder="Enter your username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerTab" class="tab-content">
+                <h2>Register</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" required placeholder="Choose a username">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" required placeholder="Choose a password">
+                    </div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <div id="registerError" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Chat Container (Hidden until authenticated) -->
+    <div id="chatContainer" class="container" style="display: none;">
+        <div class="header">
+            <h1>Secure One-to-One Chat</h1>
+            <div class="user-info">
+                <div class="user-details">
+                    <span id="loggedInUsername" class="username-display"></span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+                <div id="status" class="status disconnected">Not Connected</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Chats</h2>
+                    <button id="newChatBtn" class="new-chat-btn">+ New Chat</button>
+                </div>
+                <div id="chatList" class="chat-list">
+                    <p class="empty-message">No active chats. Start a new chat!</p>
+                </div>
+                <div class="new-chat-section" id="newChatSection" style="display: none;">
+                    <h3>Select User to Chat</h3>
+                    <div id="usersList" class="users-list">
+                        <p class="loading">Loading users...</p>
+                    </div>
+                    <button id="cancelChatBtn">Cancel</button>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div id="chatHeader" class="chat-header" style="display: none;">
+                    <h3>Chat with: <span id="currentPartner"></span></h3>
+                </div>
+                
+                <div id="messagesContainer" class="messages-container">
+                    <div class="welcome-message">
+                        <h2>Welcome to Secure Chat</h2>
+                        <p>Select a chat or start a new conversation!</p>
+                        <p class="security-note">🔒 Your conversations are private and isolated.</p>
+                    </div>
+                </div>
+
+                <div id="messageInputSection" class="message-input-section" style="display: none;">
+                    <input type="text" id="messageInput" placeholder="Type your message..." maxlength="1000">
+                    <button id="sendBtn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
